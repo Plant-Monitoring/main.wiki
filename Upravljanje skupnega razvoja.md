@@ -2,8 +2,8 @@
 
 **Spremljanje programske kode s pomočjo orodja GitHub**
 
+**Mentor:** Marko Bizjak  
 **Skupina:** Anastasija Temova, David Boshevski, Damjan Milenković
-**Mentor:** Marko Bizjak
 
 ---
 

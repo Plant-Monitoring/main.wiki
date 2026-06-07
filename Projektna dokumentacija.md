@@ -2,8 +2,8 @@
 
 **Zaključna dokumentacija — GitHub Wiki**
 
+**Mentor:** Marko Bizjak  
 **Skupina:** Anastasija Temova, David Boshevski, Damjan Milenković
-**Mentor:** Marko Bizjak
 
 ---
 
