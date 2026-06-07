@@ -15,7 +15,7 @@ Vsak član mikroskupine je najprej opravil registracijo uporabniškega računa n
 
 ![Slika 1: Ustvarjanje novega repozitorija v orodju GitHub](images/github_new_repo.png)
 
-Repozitorij je bil ustvarjen kot zaseben (**private**), kar pomeni, da je dostopen le povabljenim članom. To zagotavlja varnost kode in nadzor nad dostopom do repozitorija.
+Repozitorij je bil sprva ustvarjen kot zaseben (**private**), kar pomeni, da je bil dostopen le povabljenim članom. To je med razvojem zagotavljalo varnost kode in nadzor nad dostopom do repozitorija.
 
 Po uspešnem kreiranju repozitorija je vodja mikroskupine v nastavitve repozitorija (**Settings → Collaborators**) dodal vse člane mikroskupine z ustreznimi pravicami, kot je prikazano na Sliki 2:
 
@@ -100,6 +100,7 @@ DEV-<številka> kratek opis spremembe
 DEV-58 Code structure cleanup: split pages, add models and database
 DEV-59 BugFix - TclError "bad screen distance" when opening Dashboard
 DEV-60 Implement dark/light theme toggle
+DEV-63 Detection model untrained — replace with trained EfficientNetB0 CNN
 ```
 
 > **Opomba:** Ključ opravila (npr. `DEV-58`) na začetku sporočila omogoča, da integracija GitHub for Jira commit samodejno poveže z ustreznim opravilom v Jiri. Povezane potrditve so vidne v razdelku **Development** posameznega opravila.
@@ -108,7 +109,25 @@ DEV-60 Implement dark/light theme toggle
 
 ---
 
-## 4. Sprotna integracija (CI/CD)
+## 4. Sledenje napakam in predlogom (GitHub Issues)
+
+Poleg opravil v Jiri smo za sprotno beleženje napak, znanih omejitev in predlogov izboljšav uporabljali tudi **GitHub Issues**. Issues omogočajo, da so težave in nadaljnje naloge dokumentirane neposredno ob kodi, dodeljene posameznim članom ter po potrebi povezane s spremembami (commiti in Pull Requesti).
+
+Vsako issue vsebuje naslov, opis težave oziroma predloga, dodeljeno osebo (Assignee) in stanje (odprto / zaprto). Med razvojem smo zabeležili med drugim naslednje issue-je:
+
+- **Dockerization works only on Ubuntu/Linux** — kontejnerizacija je trenutno podprta le na okolju Ubuntu/Linux.
+- **Plant-height models are not calibrated against ground truth** — modeli za oceno višine niso umerjeni glede na referenčne meritve.
+- **Detection model is untrained — predictions not reliable** — model za zaznavanje zdravja je bilo treba dodatno naučiti (kasneje rešeno z učenjem modela EfficientNetB0 na slikah celotnih rastlin).
+- **Add unit tests and verify CI workflow runs** — dodajanje testov enot in preverjanje delovanja CI.
+- **Do not version-control runtime data (ui/plants_data.json)** — izvajalni (runtime) podatki naj ne bodo pod verzioniranjem.
+
+Z beleženjem issue-jev zagotavljamo preglednost znanih omejitev in nadaljnjih korakov razvoja.
+
+![Slika 6: Pregled zabeleženih GitHub Issues](images/github_issues.png)
+
+---
+
+## 5. Sprotna integracija (CI/CD)
 
 V repozitoriju smo vzpostavili sprotno integracijo (Continuous Integration / Continuous Deployment — CI/CD) s pomočjo orodja GitHub Actions. Sprotna integracija zagotavlja samodejno testiranje in preverjanje kakovosti kode ob vsaki novi potrditvi (commit), kar zmanjšuje tveganje za napake in zagotavlja stabilnost kode.
 
@@ -143,15 +162,17 @@ jobs:
 
 Na razvojni veji (`develop`) se ob vsakem commitu samodejno izvedejo testi enot. Na glavni veji (`main`) pa se koda samodejno prevede in objavi. Člani skupine prejmejo e-poštno obvestilo o uspehu ali napaki posameznega koraka.
 
-![Slika 6: Pregled potekov GitHub Actions (zavihek Actions)](images/github_actions.png)
+![Slika 7: Pregled potekov GitHub Actions (zavihek Actions)](images/github_actions.png)
+
+![Slika 8: Podroben prikaz poteka (pipeline) v orodju GitHub Actions](images/github_pipelines.png)
 
 ---
 
-## 5. Zaključek
+## 6. Zaključek
 
 Z vzpostavitvijo repozitorija na platformi GitHub in uvedbo metodologije Gitflow smo zagotovili strukturirano upravljanje s programsko kodo študentskega projekta. Jasna delitev na veje `main`, `develop` in `feature/*` omogoča vzporeden razvoj funkcionalnosti brez tveganja za nestabilnost produkcijske kode.
 
-Navedba ključev opravil iz Jire v commit sporočilih zagotavlja sledljivost med opravili v sistemu za vodenje projekta in posameznimi potrditvami kode. Vzpostavljena sprotna integracija (CI/CD) z GitHub Actions pa zagotavlja samodejno testiranje in objavo kode, kar zmanjšuje možnost vnosa napak in pospešuje postopek objave novih različic aplikacije.
+Navedba ključev opravil iz Jire v commit sporočilih zagotavlja sledljivost med opravili v sistemu za vodenje projekta in posameznimi potrditvami kode. Beleženje znanih omejitev prek GitHub Issues ohranja preglednost nad nadaljnjimi koraki, vzpostavljena sprotna integracija (CI/CD) z GitHub Actions pa zagotavlja samodejno testiranje in objavo kode, kar zmanjšuje možnost vnosa napak in pospešuje postopek objave novih različic aplikacije.
 
 ---
 

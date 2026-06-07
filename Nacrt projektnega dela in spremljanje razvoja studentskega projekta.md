@@ -19,7 +19,7 @@ V naslednjem koraku je vodja mikroskupine ustvaril nov projekt z imenom **Sistem
 
 Po uspešno ustvarjenem projektu je vodja projekta dodal preostale člane mikroskupine (David Boshevski, Damjan Milenković) in mentorja mikroskupine (Marko Bizjak).
 
-![Slika 2: Pregled nad izvajanjem projekta (Roadmap)](images/jira_roadmap.png)
+![Slika 2: Pregled nad izvajanjem projekta (Roadmap / Timeline)](images/jira_roadmap.png)
 
 ---
 
@@ -47,7 +47,7 @@ Projekt smo razdelili na pet logično ločenih delovnih sklopov. Za vsak delovni
 | DEV-15 Data Analysis | Vsi člani | Obdelava podatkov, analiza svetlobnih razmer, zaznavanje odstopanj, analiza višine in zdravja rastlin. |
 | DEV-19 User Interface | Anastasija Temova | Grafični vmesnik za prikaz podatkov, vizualizacija meritev in rezultatov analiz, svetla in temna tema. |
 | DEV-23 System Integration | Vsi člani | Integracija komponent, priporočilni sistem, modeli za napoved rasti in barve, zaznavanje zdravja, API in kontejnerizacija. |
-| DEV-27 Finalization | Vsi člani | Končno testiranje sistema, priprava diagramov in dokumentacije, odpravljanje napak. |
+| DEV-27 Finalization | Vsi člani | Končno testiranje sistema, priprava diagramov in dokumentacije, učenje modela za zaznavanje zdravja, odpravljanje napak. |
 
 ### 2.3 Opravila (Stories)
 
@@ -107,7 +107,9 @@ Vsak član mikroskupine je za svoje delovne sklope ustvaril nova opravila. Oprav
 | DEV-55 | Project diagrams | Done | Anastasija Temova |
 | DEV-56 | Documentation | Done | Anastasija Temova |
 | DEV-58 | Code structure cleanup | Done | Anastasija Temova |
-| DEV-59 | BugFix — TclError "bad screen distance" | Done | Anastasija Temova |
+| DEV-59 | BugFix — TclError "bad screen distance" when opening Dashboard | Done | Anastasija Temova |
+| DEV-62 | Fixing the API for sensor data models | Done | David Boshevski |
+| DEV-63 | Detection model untrained — replace with trained EfficientNetB0 CNN | Done | Anastasija Temova |
 
 ---
 
@@ -128,7 +130,7 @@ Projekt izvajamo po metodologiji **Scrum**, ki temelji na iterativnem razvoju. D
 
 ### 3.2 Podopravila (Subtasks)
 
-Opravila (Stories) smo zasnovali dovolj granularno, da je vsako lahko izvedla ena oseba v okviru enega tedna, zato ločenih podopravil (Subtasks) v večini primerov nismo ustvarjali. V skladu z agilnim pristopom smo presodili, da bi dodatna razdelite v tako majhne enote povečala administrativno breme brez dodane vrednosti. Vsako opravilo je bilo dodeljeno točno eni osebi in je imelo jasno določen obseg dela ter status, kar je omogočalo pregledno sledenje napredku. Pri obsežnejših opravilih (npr. integracijska opravila in opravila tipa Bug) smo delo po potrebi razdelili na ločena opravila ter med njimi vzpostavili vsebinske odvisnosti.
+Opravila (Stories) smo zasnovali dovolj granularno, da je vsako lahko izvedla ena oseba v okviru enega tedna, zato ločenih podopravil (Subtasks) v večini primerov nismo ustvarjali. V skladu z agilnim pristopom smo presodili, da bi dodatna razdelitev v tako majhne enote povečala administrativno breme brez dodane vrednosti. Vsako opravilo je bilo dodeljeno točno eni osebi in je imelo jasno določen obseg dela ter status, kar je omogočalo pregledno sledenje napredku. Pri obsežnejših opravilih (npr. integracijska opravila in opravila tipa Bug) smo delo po potrebi razdelili na ločena opravila ter med njimi vzpostavili vsebinske odvisnosti.
 
 ### 3.3 Spremljanje napredka
 
@@ -170,8 +172,9 @@ Odgovorna za uporabniški vmesnik in zaznavanje zdravja rastlin. Izvedena opravi
 - svetla in temna tema vmesnika (DEV-60),
 - analiza zdravja in barve rastlin (DEV-42),
 - sistem za zaznavanje zdravja rastlin in njegova integracija (DEV-43, DEV-44),
+- učenje modela EfficientNetB0 za zaznavanje zdravja na slikah celotnih rastlin (DEV-63),
 - FastAPI vmesnik za zaznavanje (DEV-48),
-- kontejnerizacija grafičnega vmesnika (DEV-52, v teku),
+- kontejnerizacija grafičnega vmesnika (DEV-52),
 - diagrami projekta in dokumentacija (DEV-55, DEV-56, v teku),
 - čiščenje strukture kode in odprava napak (DEV-58, DEV-59).
 
@@ -184,6 +187,7 @@ Odgovoren za zajem podatkov in napovedne modele. Izvedena opravila:
 - analiza višine rastline (DEV-41),
 - modela za napoved rasti in barve ter njuna integracija (DEV-32, DEV-33, DEV-39, DEV-40),
 - FastAPI vmesnik za napoved rasti in barve (DEV-50),
+- popravek API-ja (DEV-62, v načrtu),
 - končno testiranje sistema (DEV-28, v načrtu).
 
 ### Damjan Milenković
@@ -193,14 +197,14 @@ Odgovoren za predobdelavo in analizo podatkov ter priporočilni sistem. Izvedena
 - predobdelava podatkov in analiza svetlobnih razmer (DEV-16, DEV-17),
 - priporočilni sistem in njegova integracija (DEV-25, DEV-38),
 - FastAPI vmesnik za priporočila (DEV-49),
-- kontejnerizacija API-ja (DEV-51, v teku),
+- kontejnerizacija API-ja (DEV-51),
 - priprava rezultatov poročila (DEV-30, v načrtu).
 
 ---
 
 ## 6. Zaključek
 
-Z uporabo orodja Jira in agilne metodologije Scrum smo vzpostavili učinkovit sistem vodenja projekta. Strukturiran pristop z uporabo delovnih sklopov in opravil je omogočil postopno gradnjo sistema. Vse ključne funkcionalnosti (zajem podatkov, analiza, grafični vmesnik, napovedni modeli, zaznavanje zdravja in API-ji) so implementirane in integrirane. V zaključni fazi ostajajo še opravila iz sklopa Finalization (končno testiranje, dokumentacija) ter kontejnerizacija, ki se izvajajo proti koncu semestra.
+Z uporabo orodja Jira in agilne metodologije Scrum smo vzpostavili učinkovit sistem vodenja projekta. Strukturiran pristop z uporabo delovnih sklopov in opravil je omogočil postopno gradnjo sistema. Vse ključne funkcionalnosti (zajem podatkov, analiza, grafični vmesnik, napovedni modeli, zaznavanje zdravja in API-ji) so implementirane in integrirane. V zaključni fazi ostajajo še opravila iz sklopa Finalization (končno testiranje, dokumentacija, priprava rezultatov in popravek API-ja), ki se izvajajo proti koncu semestra.
 
 Ob zaključku projekta je pripravljen povzetek izvedenih del vsakega člana mikroskupine (poglavje 5).
 

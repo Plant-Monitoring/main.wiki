@@ -28,7 +28,7 @@ Sistem rešuje identificirane potrebe z naslednjimi pristopi:
 - **Zajem podatkov:** Senzor STM32 meri intenziteto svetlobe in podatke shrani v datoteko, ki jo aplikacija naloži in prikaže.
 - **Označevanje stanja:** Sistem primerja izmerjene vrednosti z definiranimi pragovi ter glede na rezultat označi svetlobni status (Low Light / Optimal / Too Much Light).
 - **Vizualizacija in analiza:** Grafični vmesnik prikazuje podatke v obliki grafov, omogoča pregled zgodovine ter prikazuje statistične povzetke (povprečje, maksimum, minimum).
-- **Napovedno modeliranje:** Modeli strojnega učenja napovedujejo zdravstveno stanje, rast in barvo rastline na podlagi zajetih podatkov.
+- **Napovedno modeliranje:** Modeli strojnega učenja napovedujejo zdravstveno stanje (iz fotografije), rast in barvo rastline.
 - **Priporočilni sistem:** Sistem na podlagi uporabnikovih preferenc generira priporočila ustreznih rastlin.
 
 ### 1.3 Funkcionalne zahteve
@@ -70,8 +70,8 @@ Sledite naslednjim korakom za namestitev aplikacije:
 
 **1. Prenesite izvorno kodo iz repozitorija GitHub:**
 ```bash
-git clone https://github.com/Plant-Monitoring/plant-monitor.git
-cd plant-monitor
+git clone https://github.com/Plant-Monitoring/main.git
+cd main
 ```
 
 **2. Ustvarite in aktivirajte virtualno okolje Python:**
@@ -83,8 +83,10 @@ venv\Scripts\activate          # Windows
 
 **3. Namestite potrebne knjižnice:**
 ```bash
-python -m pip install tkinter matplotlib numpy pillow tensorflow scipy requests pyserial
+python -m pip install matplotlib numpy pillow tensorflow scipy requests pyserial
 ```
+
+> **Opomba:** Knjižnica `tkinter` je pri večini namestitev Python že vključena; na Ubuntu jo po potrebi namestite z `sudo apt install python3-tk`.
 
 **4. Zaženite aplikacijo iz mape grafičnega vmesnika:**
 ```bash
@@ -135,9 +137,9 @@ Spodaj je predstavljenih pet najpogostejših primerov uporabe aplikacije Plant M
 
 ![Slika 2: Nadzorna plošča z grafom svetlobnih razmer](images/app_dashboard_p1.png)
 
-![Slika 3: Nadzorna plošča z višina rastline](images/app_dashboard_p2_model1.png)
+![Slika 3: Nadzorna plošča z oceno višine rastline](images/app_dashboard_p2_model1.png)
 
-![Slika 4: Nadzorna plošča z višina rastline](images/app_dashboard_p3_model2.png)
+![Slika 4: Nadzorna plošča z napovedjo rasti rastline](images/app_dashboard_p3_model2.png)
 
 ---
 
@@ -150,8 +152,7 @@ Spodaj je predstavljenih pet najpogostejših primerov uporabe aplikacije Plant M
 2. Kliknite gumb **Add Plant**.
 3. Vnesite ime rastline (npr. `Monstera`) in lokacijo (npr. `Dnevna soba`).
 4. Nova rastlina se prikaže v seznamu z začetno meritvijo intenzitete.
-5. Za simulacijo novega odčitka kliknite gumb **Refresh**.
-6. Za odstranitev rastline kliknite **Remove** in potrdite brisanje.
+5. Za odstranitev rastline kliknite **Remove** in potrdite brisanje.
 
 **Rezultat:** Nova rastlina je dodana v sistem z označenim statusom (Optimal / Low Light / Too Much Light).
 
@@ -170,11 +171,11 @@ Spodaj je predstavljenih pet najpogostejših primerov uporabe aplikacije Plant M
 4. Predogled fotografije se prikaže v levem panelu.
 5. Kliknite gumb **Analyse with CNN**.
 6. Počakajte nekaj sekund, da se analiza zaključi.
-7. V desnem panelu se prikaže diagnoza z zaupnostjo (%), simptomi in priporočili.
+7. V desnem panelu se prikaže ocena z zaupnostjo (%), simptomi in priporočili.
 
-**Rezultat:** Sistem prikaže oceno zdravstvenega stanja (npr. Healthy, Nutrient Deficiency, Disease Detected) z zaupnostjo in priporočili.
+**Rezultat:** Sistem rastlino razvrsti kot **zdravo (Healthy)** ali **nezdravo (Unhealthy)** z zaupnostjo (%) in priporočili. Pri nezdravih rastlinah dodatno prikaže okvirno oceno vzroka (npr. pomanjkanje vode, pomanjkanje hranil, bolezen), ki temelji na barvni analizi.
 
-![Slika 6: Zavihek Detection z diagnozo zdravstvenega stanja rastline](images/app_detection.png)
+![Slika 6: Zavihek Detection z oceno zdravstvenega stanja rastline](images/app_detection.png)
 
 ---
 
@@ -228,10 +229,12 @@ Komunikacija s STM32 je implementirana prek serijske komunikacije (`pyserial`). 
 ### 4.2 Zaznavanje zdravja rastlin s CNN — DEV-43, DEV-44
 
 **Namen implementacije:**
-Samodejna ocena zdravstvenega stanja rastline na podlagi fotografije z uporabo konvolucijske nevronske mreže (CNN). Uporabniku zagotavlja objektivno oceno zdravja brez potrebe po strokovnem znanju.
+Samodejna ocena zdravstvenega stanja rastline na podlagi fotografije celotne rastline z uporabo konvolucijske nevronske mreže (CNN). Uporabniku zagotavlja hitro oceno zdravja brez potrebe po strokovnem znanju.
 
 **Način implementacije in uporabe:**
-Modul uporablja prenosno učenje z mrežo EfficientNetB0 (predtrenirane uteži ImageNet). Na vrhu je klasifikacijska glava (GlobalAveragePooling2D, polno povezane plasti, izhod softmax) za zdravstvene kategorije. Inferenca teče v ločeni niti za ohranitev odzivnosti vmesnika; če fino-tunirane uteži niso na voljo, se uporabi barvna analiza. Uporaba: v zavihku **Detection** naložite fotografijo in kliknite **Analyse with CNN**; za boljšo natančnost uporabite dobro osvetljeno fotografijo.
+Modul uporablja prenosno učenje z mrežo EfficientNetB0 (predtrenirane uteži ImageNet) ter klasifikacijsko glavo (GlobalAveragePooling2D, polno povezani plasti, izhod softmax). Model je dodatno naučen (fine-tuning) na zbirki slik celotnih sobnih rastlin in razvršča rastlino v dve kategoriji: **zdrava (Healthy)** ali **nezdrava (Unhealthy)**. Na testni množici te zbirke dosega približno 90 % natančnost. Kadar model rastlino oceni kot nezdravo, sistem z barvno analizo dodatno oceni najverjetnejši vzrok (npr. pomanjkanje vode, pomanjkanje hranil, bolezen); ta ocena vzroka je hevristična in ni naučena. Inferenca teče v ločeni niti, da ostane vmesnik odziven. Uporaba: v zavihku **Detection** naložite fotografijo rastline in kliknite **Analyse with CNN**; za najboljše rezultate uporabite dobro osvetljeno fotografijo celotne rastline.
+
+**Opomba o omejitvah:** Razvrstitev zdrava/nezdrava temelji na naučenem modelu in je zanesljiva; podrobnejša ocena vzroka je zgolj okvirna (barvna hevristika). Kategorij, ki jih iz ene fotografije ni mogoče zanesljivo določiti (npr. gnitje korenin), sistem ne podpira.
 
 ---
 
@@ -251,7 +254,7 @@ Sistem uporablja funkcijo pripadnosti za primerjavo parametrov (zalivanje, svetl
 Grafični vmesnik (Tkinter) za prikaz podatkov, vizualizacijo meritev in upravljanje rastlin z označevanjem svetlobnega statusa.
 
 **Način implementacije in uporabe:**
-Vmesnik vključuje postavitev nadzorne plošče, prikaz grafov (matplotlib) ter zavihek za upravljanje rastlin. Vsaka rastlina je opisana z imenom, lokacijo, statusom in vrednostjo lux; status (`Low Light` < 300, `Optimal` 300–800, `Too Much Light` > 800) se izračuna samodejno. Podatki o rastlinah in fotografijah se shranjujejo v `plants_data.json`. Uporaba: zavihek **Dashboard** za pregled meritev, zavihek **My Plants** za dodajanje, osvežitev in brisanje rastlin.
+Vmesnik vključuje postavitev nadzorne plošče, prikaz grafov (matplotlib) ter zavihek za upravljanje rastlin. Vsaka rastlina je opisana z imenom, lokacijo, statusom in vrednostjo lux; status (`Low Light` < 300, `Optimal` 300–800, `Too Much Light` > 800) se izračuna samodejno. Podatki o rastlinah in fotografijah se shranjujejo v `plants_data.json`. Uporaba: zavihek **Dashboard** za pregled meritev, zavihek **My Plants** za dodajanje in brisanje rastlin.
 
 ---
 
