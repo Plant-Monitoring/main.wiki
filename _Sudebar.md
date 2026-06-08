@@ -1,4 +1,0 @@
-- **[Home](Home)**
-  - [Načrt projektnega dela in spremljanje razvoja](Nacrt-projektnega-dela-in-spremljanje-razvoja-studentskega-projekta)
-  - [Projektna dokumentacija](Projektna-dokumentacija)
-  - [Upravljanje skupnega razvoja](Upravljanje-skupnega-razvoja)
