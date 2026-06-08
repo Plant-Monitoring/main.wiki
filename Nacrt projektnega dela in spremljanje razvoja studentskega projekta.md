@@ -70,6 +70,7 @@ Vsak član mikroskupine je za svoje delovne sklope ustvaril nova opravila. Oprav
 | DEV-17 | Light condition analysis | Done | Damjan Milenković |
 | DEV-41 | Plant height analysis | Done | David Boshevski |
 | DEV-42 | Plant health/color analysis | Done | Anastasija Temova |
+| DEV-65 | Minor bug-fix for signal preprocessing | Done | Damjan Milenković |
 
 #### DEV-19 User Interface
 
@@ -79,6 +80,7 @@ Vsak član mikroskupine je za svoje delovne sklope ustvaril nova opravila. Oprav
 | DEV-21 | UI layout design | Done | Anastasija Temova |
 | DEV-22 | Graph implementation | Done | Anastasija Temova |
 | DEV-60 | Implement dark/light theme | Done | Anastasija Temova |
+| DEV-64 | Recommendation system GUI | Done | Damjan Milenković |
 
 #### DEV-23 System Integration
 
@@ -97,6 +99,7 @@ Vsak član mikroskupine je za svoje delovne sklope ustvaril nova opravila. Oprav
 | DEV-50 | FAST API Growth/Color | Done | David Boshevski |
 | DEV-51 | Dockerization API | Done | Damjan Milenković |
 | DEV-52 | Dockerization GUI | Done | Anastasija Temova |
+| DEV-66 | BugFix - CI/CD pipeline failing on every push (deployments to production) | Done | Damjan Milenković |
 
 #### DEV-27 Finalization
 
@@ -158,7 +161,82 @@ Projektna skupina izvaja redne tedenske sestanke, kjer pregledamo napredek, razd
 
 Spodnji diagram prikazuje celotno hierarhijo delovnih sklopov (Epics) in opravil (Stories) v projektu.
 
-![Slika 5: Hierarhija Epic / Story za projekt](images/epic_story_diagram.png)
+```mermaid
+flowchart TB
+    subgraph G1[" "]
+        direction TB
+        E1["DATA ACQUISITION"]:::green
+        E1 --- A1["DEV-1 STM32 console app"]:::green
+        E1 --- A2["DEV-12 STM32 sensor reading"]:::green
+        E1 --- A3["DEV-31 Data reconstruction"]:::green
+        E1 --- A4["DEV-53 Bugfix: not parsing last packet"]:::green
+    end
+    subgraph G2[" "]
+        direction TB
+        E2["DATA ANALYSIS"]:::yellow
+        E2 --- B1["DEV-16 Data preprocessing"]:::yellow
+        E2 --- B2["DEV-17 Light condition analysis"]:::yellow
+        E2 --- B3["DEV-41 Plant height analysis"]:::yellow
+        E2 --- B4["DEV-42 Plant health/color analysis"]:::yellow
+        E2 --- B5["DEV-65 Signal preprocessing bug-fix"]:::yellow
+    end
+    subgraph G3[" "]
+        direction TB
+        E3["USER INTERFACE"]:::lightblue
+        E3 --- C1["DEV-20 Data visualization"]:::lightblue
+        E3 --- C2["DEV-21 UI layout design"]:::lightblue
+        E3 --- C3["DEV-22 Graph implementation"]:::lightblue
+        E3 --- C4["DEV-60 Dark/light theme"]:::lightblue
+        E3 --- C5["DEV-64 Recommendation system GUI"]:::lightblue
+    end
+    subgraph G4[" "]
+        direction TB
+        E4["SYSTEM INTEGRATION"]:::darkblue
+        E4 --- D1["DEV-25 Recommender (first)"]:::darkblue
+        E4 --- D2["DEV-38 Recommender (final)"]:::darkblue
+        E4 --- D3["DEV-32 Growth model (first)"]:::darkblue
+        E4 --- D4["DEV-39 Growth model (final)"]:::darkblue
+        E4 --- D5["DEV-33 Color model (first)"]:::darkblue
+        E4 --- D6["DEV-40 Color model (final)"]:::darkblue
+        E4 --- D7["DEV-43 Health detection (first)"]:::darkblue
+        E4 --- D8["DEV-44 Health detection (final)"]:::darkblue
+        E4 --- D9["DEV-48 FastAPI Detection"]:::darkblue
+        E4 --- D10["DEV-49 FastAPI Recommendation"]:::darkblue
+        E4 --- D11["DEV-50 FastAPI Growth/Color"]:::darkblue
+        E4 --- D12["DEV-51 Dockerization API"]:::darkblue
+        E4 --- D13["DEV-52 Dockerization GUI"]:::darkblue
+        E4 --- D14["DEV-66 CI/CD pipeline bug-fix"]:::darkblue
+    end
+    subgraph G5[" "]
+        direction TB
+        E5["FINALIZATION"]:::red
+        E5 --- F1["DEV-28 Final system testing"]:::red
+        E5 --- F2["DEV-30 Report results"]:::red
+        E5 --- F3["DEV-55 Project diagram"]:::red
+        E5 --- F4["DEV-56 Documentation"]:::red
+        E5 --- F5["DEV-58 Code structure cleanup"]:::red
+        E5 --- F6["DEV-59 TclError bug-fix"]:::red
+        E5 --- F7["DEV-62 Fixing the API"]:::red
+        E5 --- F8["DEV-63 Detection model (CNN)"]:::red
+    end
+
+    G1 ==> G2
+    G1 ==> G3
+    G2 ==> G4
+    G3 ==> G4
+    G4 ==> G5
+
+    classDef green     fill:#008a00,stroke:#005700,color:#fff;
+    classDef yellow    fill:#e3c800,stroke:#b89c00,color:#000;
+    classDef lightblue fill:#1ba1e2,stroke:#006EAF,color:#000;
+    classDef darkblue  fill:#0050ef,stroke:#001DBC,color:#fff;
+    classDef red       fill:#e51400,stroke:#B20000,color:#fff;
+    style G1 fill:none,stroke:none
+    style G2 fill:none,stroke:none
+    style G3 fill:none,stroke:none
+    style G4 fill:none,stroke:none
+    style G5 fill:none,stroke:none
+```
 
 ---
 
@@ -175,7 +253,7 @@ Odgovorna za uporabniški vmesnik in zaznavanje zdravja rastlin. Izvedena opravi
 - učenje modela EfficientNetB0 za zaznavanje zdravja na slikah celotnih rastlin (DEV-63),
 - FastAPI vmesnik za zaznavanje (DEV-48),
 - kontejnerizacija grafičnega vmesnika (DEV-52),
-- diagrami projekta in dokumentacija (DEV-55, DEV-56, v teku),
+- diagrami projekta in dokumentacija (DEV-55, DEV-56),
 - čiščenje strukture kode in odprava napak (DEV-58, DEV-59).
 
 ### David Boshevski
@@ -187,18 +265,21 @@ Odgovoren za zajem podatkov in napovedne modele. Izvedena opravila:
 - analiza višine rastline (DEV-41),
 - modela za napoved rasti in barve ter njuna integracija (DEV-32, DEV-33, DEV-39, DEV-40),
 - FastAPI vmesnik za napoved rasti in barve (DEV-50),
-- popravek API-ja (DEV-62, v načrtu),
-- končno testiranje sistema (DEV-28, v načrtu).
+- popravek API-ja (DEV-62),
+- končno testiranje sistema (DEV-28).
 
 ### Damjan Milenković
 
 Odgovoren za predobdelavo in analizo podatkov ter priporočilni sistem. Izvedena opravila:
 
 - predobdelava podatkov in analiza svetlobnih razmer (DEV-16, DEV-17),
+- odprava napake pri predobdelavi signala (DEV-65),
 - priporočilni sistem in njegova integracija (DEV-25, DEV-38),
+- grafični vmesnik priporočilnega sistema (DEV-64),
 - FastAPI vmesnik za priporočila (DEV-49),
 - kontejnerizacija API-ja (DEV-51),
-- priprava rezultatov poročila (DEV-30, v načrtu).
+- odprava napake v CI/CD potoku (DEV-66),
+- priprava rezultatov poročila (DEV-30).
 
 ---
 
