@@ -32,6 +32,55 @@ Po uspešnem kreiranju repozitorija je vodja mikroskupine v nastavitve repozitor
 
 V repozitoriju sledimo principu Gitflow, ki je uveljavljena metoda za upravljanje z vejami v sistemu Git. Gitflow predpisuje jasno strukturo vej, ki ločuje razvojno delo od stabilne produkcijske kode in olajša vzporeden razvoj več funkcionalnosti hkrati.
 
+```mermaid
+%%{init: {'theme':'base','gitGraph': {'mainBranchName': 'main'}, 'themeVariables': {'git0':'#0b3d91','git1':'#1565c0','git2':'#1976d2','git3':'#2196f3','git4':'#42a5f5','git5':'#64b5f6','git6':'#90caf9','git7':'#0d47a1','gitBranchLabel0':'#ffffff','gitBranchLabel1':'#ffffff','gitBranchLabel2':'#ffffff','gitBranchLabel3':'#ffffff','gitBranchLabel4':'#000000','gitBranchLabel5':'#000000','gitBranchLabel6':'#000000','gitBranchLabel7':'#ffffff','commitLabelColor':'#ffffff','commitLabelBackground':'#1565c0','tagLabelColor':'#ffffff','tagLabelBackground':'#0b3d91'}}}%%
+gitGraph
+   commit id: "init"
+   branch develop
+   checkout develop
+   commit id: "setup"
+   branch feature/stm32_communications
+   checkout feature/stm32_communications
+   commit
+   commit
+   checkout develop
+   merge feature/stm32_communications
+   branch feature/user-interface
+   checkout feature/user-interface
+   commit
+   commit
+   checkout develop
+   merge feature/user-interface
+   branch feature/recommendation-system
+   checkout feature/recommendation-system
+   commit
+   checkout develop
+   merge feature/recommendation-system
+   branch feature/growth-model
+   checkout feature/growth-model
+   commit
+   checkout develop
+   merge feature/growth-model
+   branch feature/detection
+   checkout feature/detection
+   commit
+   commit
+   checkout develop
+   merge feature/detection
+   branch feature/dockerization
+   checkout feature/dockerization
+   commit
+   checkout develop
+   merge feature/dockerization
+   branch feature/CI-CD
+   checkout feature/CI-CD
+   commit
+   checkout develop
+   merge feature/CI-CD
+   checkout main
+   merge develop tag: "v1.0"
+```
+
 ### 2.1 Struktura vej
 
 V skladu s principom Gitflow vzdržujemo naslednje veje:
