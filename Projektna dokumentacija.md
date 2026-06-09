@@ -254,7 +254,7 @@ Sistem uporablja funkcijo pripadnosti za primerjavo parametrov (zalivanje, svetl
 Grafični vmesnik (Tkinter) za prikaz podatkov, vizualizacijo meritev in upravljanje rastlin z označevanjem svetlobnega statusa.
 
 **Način implementacije in uporabe:**
-Vmesnik vključuje postavitev nadzorne plošče, prikaz grafov (matplotlib) ter zavihek za upravljanje rastlin. Vsaka rastlina je opisana z imenom, lokacijo, statusom in vrednostjo lux; status (`Low Light` < 300, `Optimal` 300–800, `Too Much Light` > 800) se izračuna samodejno. Podatki o rastlinah in fotografijah se shranjujejo v `plants_data.json`. Uporaba: zavihek **Dashboard** za pregled meritev, zavihek **My Plants** za dodajanje in brisanje rastlin.
+Vmesnik vključuje postavitev nadzorne plošče, prikaz grafov (matplotlib) ter zavihek za upravljanje rastlin. Vsaka rastlina je opisana z imenom, lokacijo, statusom in vrednostjo lux; status (`Low Light` < 300, `Optimal` 300–800, `Too Much Light` > 800) se izračuna samodejno. Podatki o rastlinah in fotografijah se shranjujejo lokalno med sejami. Uporaba: zavihek **Dashboard** za pregled meritev, zavihek **My Plants** za dodajanje in brisanje rastlin.
 
 ---
 
@@ -276,4 +276,4 @@ Dokumentacija implementiranih lastnosti zagotavlja sledljivost med zahtevami, op
 
 ---
 
-*Zadnja posodobitev: junij 2025*
+*Zadnja posodobitev: junij 2026*

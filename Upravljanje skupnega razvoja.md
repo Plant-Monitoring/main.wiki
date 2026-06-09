@@ -33,7 +33,7 @@ Po uspešnem kreiranju repozitorija je vodja mikroskupine v nastavitve repozitor
 V repozitoriju sledimo principu Gitflow, ki je uveljavljena metoda za upravljanje z vejami v sistemu Git. Gitflow predpisuje jasno strukturo vej, ki ločuje razvojno delo od stabilne produkcijske kode in olajša vzporeden razvoj več funkcionalnosti hkrati.
 
 ```mermaid
-%%{init: {'theme':'base','gitGraph': {'mainBranchName': 'main'}, 'themeVariables': {'git0':'#0b3d91','git1':'#1565c0','git2':'#1976d2','git3':'#2196f3','git4':'#42a5f5','git5':'#64b5f6','git6':'#90caf9','git7':'#0d47a1','gitBranchLabel0':'#ffffff','gitBranchLabel1':'#ffffff','gitBranchLabel2':'#ffffff','gitBranchLabel3':'#ffffff','gitBranchLabel4':'#000000','gitBranchLabel5':'#000000','gitBranchLabel6':'#000000','gitBranchLabel7':'#ffffff','commitLabelColor':'#ffffff','commitLabelBackground':'#1565c0','tagLabelColor':'#ffffff','tagLabelBackground':'#0b3d91'}}}%%
+%%{init: {'theme':'base','gitGraph': {'mainBranchName': 'main','showCommitLabel': false}, 'themeVariables': {'git0':'#0b3d91','git1':'#1565c0','git2':'#1976d2','git3':'#2196f3','git4':'#42a5f5','git5':'#64b5f6','git6':'#90caf9','git7':'#0d47a1','gitBranchLabel0':'#ffffff','gitBranchLabel1':'#ffffff','gitBranchLabel2':'#ffffff','gitBranchLabel3':'#ffffff','gitBranchLabel4':'#000000','gitBranchLabel5':'#000000','gitBranchLabel6':'#000000','gitBranchLabel7':'#ffffff','tagLabelColor':'#ffffff','tagLabelBackground':'#0b3d91'}}}%%
 gitGraph
    commit id: "init"
    branch develop
@@ -225,4 +225,4 @@ Navedba ključev opravil iz Jire v commit sporočilih zagotavlja sledljivost med
 
 ---
 
-*Zadnja posodobitev: junij 2025*
+*Zadnja posodobitev: junij 2026*
