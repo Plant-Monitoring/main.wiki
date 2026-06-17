@@ -67,8 +67,8 @@ gitGraph
    commit
    checkout develop
    merge feature/detection
-   branch feature/dockerization
-   checkout feature/dockerization
+   branch dockerization
+   checkout dockerization
    commit
    checkout develop
    merge feature/dockerization
