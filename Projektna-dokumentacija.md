@@ -45,6 +45,7 @@ Sistem rešuje identificirane potrebe z naslednjimi pristopi:
 | F-06 | Zaznavanje zdravja rastlin | Sistem mora z analizo slike (model CNN) oceniti zdravstveno stanje rastline. |
 | F-07 | Priporočilni sistem | Sistem mora na podlagi uporabnikovih preferenc predlagati ustrezne rastline. |
 | F-08 | Upravljanje računov | Sistem mora podpirati registracijo, prijavo in odjavo uporabnikov. |
+| F-09 | Napovedni sistem | Sistem napove stanje rastline v prihodnosti glede na vnos. |
 
 **Sistemske zahteve:**
 
