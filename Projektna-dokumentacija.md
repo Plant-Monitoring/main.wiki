@@ -28,7 +28,9 @@ Sistem rešuje identificirane potrebe z naslednjimi pristopi:
 - **Zajem podatkov:** Senzor STM32 meri intenziteto svetlobe in podatke shrani v datoteko, ki jo aplikacija naloži in prikaže.
 - **Označevanje stanja:** Sistem primerja izmerjene vrednosti z definiranimi pragovi ter glede na rezultat označi svetlobni status (Low Light / Optimal / Too Much Light).
 - **Vizualizacija in analiza:** Grafični vmesnik prikazuje podatke v obliki grafov, omogoča pregled zgodovine ter prikazuje statistične povzetke (povprečje, maksimum, minimum).
-- **Napovedno modeliranje:** Modeli strojnega učenja napovedujejo zdravstveno stanje (iz fotografije), rast in barvo rastline.
+- **Izračun višine rastline:** Iz slike izračuna višine rastline.
+- **Sistem za detekcijo bolezni:** Odkriva, katero bolezen ima rastlina.
+- **Napovedno modeliranje:** Modeli strojnega učenja napovedujejo zdravstveno stanje, oz. rast in barvo rastline.
 - **Priporočilni sistem:** Sistem na podlagi uporabnikovih preferenc generira priporočila ustreznih rastlin.
 
 ### 1.3 Funkcionalne zahteve
