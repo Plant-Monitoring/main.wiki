@@ -96,8 +96,15 @@ python -m pip install matplotlib numpy pillow tensorflow scipy requests pyserial
 cd ui
 python main.py
 ```
-
 > **Opomba:** Za delovanje napovedi rasti in barve mora teči tudi API strežnik (mapa `API/`). Brez senzorja STM32 lahko v vmesnik naložite že posneto podatkovno datoteko (.bin ali .npz).
+
+**5. Zagon API-ja:**
+```bash
+cd API
+python api.py
+```
+> **Opomba:** Za zagon API-ja morate zgoraj navedeno kodo zaganjat v poseben terminal.
+
 
 ### 2.3 Prijava v sistem
 
