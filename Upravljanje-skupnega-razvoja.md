@@ -71,7 +71,7 @@ gitGraph
    checkout dockerization
    commit
    checkout develop
-   merge feature/dockerization
+   merge dockerization
    branch feature/CI-CD
    checkout feature/CI-CD
    commit
